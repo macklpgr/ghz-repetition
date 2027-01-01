@@ -1,0 +1,636 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Crossing at maximum entropy in classical GHZ repetition},pdfauthor={Mack Grenfell},pdfsubject={Entropy inequalities, parallel repetition, additive combinatorics},linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Crossing at maximum entropy in classical GHZ repetition}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\G}{(\mathbb Z/4\mathbb Z)}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\T}{\mathcal T}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.02}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Crossing at maximum entropy\\in classical GHZ repetition\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+In $n$ parallel copies of the classical GHZ game, the probability of
+winning every round is at most $2^{-99564n/551569}$. The argument
+optimizes the entropy of a pair of samples that agree on two differences.
+Exchanging one component between the samples and reversing the other
+two components then gives an exact symmetry between two maximizing
+laws. This supplies an extra constraint in a finite certificate of
+Shannon inequalities. The proof also gives two information losses for
+exchangeable zero-sum triples.\par
+\endgroup
+
+\section{The rate}
+Three players see $u,v,u+v$ respectively, where $u,v$ are independent
+uniform vectors in $\F^n$. Each returns an $n$-bit vector depending on
+the entire local question. They win if the XOR of the answers is the
+coordinatewise OR of $u,v$. Fixing any random coins suffices for
+maximizing their success probability. Write $W_n$ for the largest
+number of winning pairs among the $4^n$ possibilities.
+
+\begin{theorem}\label{game}
+For every $n\ge 1$,
+\[
+ W_n^{551569}\le 2^{1003574n},\qquad
+ \rho=\lim_{n\to\infty}(W_n/4^n)^{1/n}
+ \le 2^{-99564/551569}<0.882390702.
+\]
+\end{theorem}
+
+Concatenation gives $W_{m+n}\ge W_mW_n$, so the limit exists and
+equals the supremum. Braverman, Khot and Minzer \cite{bkm} proved
+$\rho<1$. The constructions of Chandler \cite{chandler} and
+Zong \cite{zong} give $\rho\ge\sqrt{3}/2=0.8660254\ldots$.
+The gap remains open.
+
+Use binary representatives to lift a question $u$ and its answer
+$f(u)$ to $u+2f(u)\in\G^n$ as in \cite{bkm}. The three question
+bits in any coordinate sum over the integers to twice the OR.
+Thus a win means that the three lifted letters sum to zero.
+Each player's letters form a \emph{section}, a set on which reduction
+modulo two is injective. Equivalently, every letter is determined
+by its double. We use this property separately for each support.
+
+For comparison, the first two letters $a,b$ on a win are
+determined by $a-b$. Indeed $2(a-b)=2(a+b)$ recovers $a+b$
+by the third section, and adding and subtracting now gives $2a,2b$.
+Hence a sum--difference estimate valid for all abelian groups
+applies. For instance, the exponent $18237320364/10015618667$
+in \cite{tir} gives $\rho<0.883247$. We use the three section
+conditions again after taking conditional copies.
+
+The entropy formulation appears in \cite{grenfell}. Our proof
+applies an auxiliary inequality to three entries of a rectangle of
+wins. The freedom to optimize the auxiliary law creates a symmetry
+that need not hold on the rectangle. All logarithms are to base two.
+
+\newpage
+\section{An entropy-preserving crossing}
+
+Take a random triple $T=(X,Y,Z)$ with finite support in an abelian
+group. Define
+\[
+ Q=X-Y,\qquad K=(Q,X-Z),\qquad
+ \Phi(T)=2H(T)-H(K)=H(T)+H(T\mid K).
+\]
+Fix the distributions of $(X,Y)$ and $(Q,Z)$ separately. Call this
+the positive problem. The negative problem prescribes the law of
+$(-Y,-X)$ in place of the first marginal, keeping the second.
+In either problem draw $K$ once and take two conditionally independent
+samples given $K$. Their joint entropy is $\Phi(T)$.
+
+\begin{lemma}\label{cross}
+There is a unique maximizer of $\Phi$ in each problem. The maxima are
+equal. The following operation on the two samples at a maximizer gives
+exactly the conditionally independent sampling law at the opposite
+maximizer:
+\begin{equation}\label{involution}
+\big((x,y,z),(x+d,y+d,z+d)\big)
+ \ \mapsto\
+ \big((-y,-x,z+d),(-y-d,-x-d,z)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two marginal constraints restrict all variables to finite sets.
+The feasible polytopes are compact and nonempty, since
+$(X,Y,Z)\mapsto(-Y,-X,Z)$ exchanges them. The conditional entropy
+is concave in the joint law and the first term $H(T)$ is strictly
+concave. This proves existence and uniqueness.
+
+For any feasible law the two draws have the displayed form, since
+the two differences agree. The crossing is an involution and
+commutes with exchange of the draws. Its output triples $T'_1,T'_2$
+have a common marginal $T'$ satisfying the opposite constraints.
+Indeed, $Q$ is shared, so exchanging the two $Z$ entries preserves
+the law of $(Q,Z)$. Their new shared key is $K'=(Q,-y-z-d)$.
+It follows that
+\begin{align*}
+ \Phi(T)&=H(T'_1,T'_2)\\
+        &=H(K')+2H(T'\mid K')-I(T'_1;T'_2\mid K')\\
+        &=\Phi(T')-I(T'_1;T'_2\mid K').
+\end{align*}
+Applying this in both directions gives equality of the maxima.
+At a maximizer the opposite marginal must maximize too, and the
+conditional mutual information must vanish.
+\end{proof}
+
+Write $I_*(T)$ for the conditional mutual information in this proof.
+For an arbitrary input $T$, its loss from the maximum of $\Phi$
+is at least $I_*(T)$. At the maxima we may choose a fair orientation
+and condition every entropy on that choice. Crossing reverses the
+orientation. Hence the two-sample entropies averaged over orientations
+are invariant under \eqref{involution}, even though crossing the
+original samples could have changed their law.
+
+\newpage
+\section{Calculus for the certificates}\label{calc}
+
+Each certificate at the end of the paper is an integer combination of
+entropy inequalities and equalities. Here we give the rules in full.
+The variables of a law are ordered letters of $\G^m$.
+All calculations with coefficients are modulo four.
+A displayed word is a row of coefficients with trailing zeros omitted.
+For instance, in $(a,b,c,d,e)$ the word \texttt{10113} denotes
+$a+c+d-e$. Commas join observations into a tuple.
+Entropy always concerns the entire tuple across all $m$ coordinates.
+
+\topic{Recovery}
+For a row list, take its additive span in $\G^r$, where $r$ is
+the number of variables. Whenever this span contains $2v$ for a
+designated section row $v$, adjoin $v$ and take the span again.
+Repeat until stable. This produces the smallest closed subgroup
+containing the list. All the added observations are functions of
+the original tuple, so the entropy is unchanged.
+Write $H(D)$ for the entropy of the forms in a subgroup $D$.
+The zero subgroup contributes zero. If an ordering or orientation
+coin is in use, the entropy is conditional on it, and the section
+containing a given form may depend on the coin.
+
+\topic{Ordinary rows}
+A line gives a positive multiplier, a law and two lists, with closed
+subgroups $D,F$. Add the multiplier times
+\begin{equation}\label{submod}
+ H(D)+H(F)-H(D\cap F)-H(\cl(D+F))\ \ge\ 0 .
+\end{equation}
+The intersection is observable from either side. Conditioning on
+it identifies this difference as conditional mutual information.
+The intersection of closed subgroups is closed.
+A \texttt{!} prefix on the second list instead requires $F\subseteq D$
+and uses $H(D)-H(F)\ge0$.
+
+\topic{Copy rows}
+For each new law $L$ with parent $B$, sample the shared observations
+$C$ once, then take two independent copies of $B$ conditional on $C$.
+The tables below give the entire second copy. The first consists of
+all but the last variable of $L$. In each case, agreement on $C$
+determines the second copy up to the unique new variable shown.
+Thus the copies together and the child tuple determine each other, and
+a line marked \texttt{copy} adds the stated multiple of
+\begin{equation}\label{copy}
+ Z_L=H(L)+H(C)-2H(B)=0.
+\end{equation}
+The special rows marked \texttt{T} and \texttt{A} insert earlier
+inequalities, with the final \texttt{0} indicating no extra conditioning.
+
+\topic{Collecting terms}
+Apply each listed symmetry to the rows by linear substitution.
+Identify the entropies in the resulting orbit. Whenever all rows
+of an orbit representative have final coefficient zero, drop it
+and use the entropy of the projected rows in the parent, closing
+again. Repeat up the parent chain. These rules need only preserve
+entropy, even if other entropy identities remain undetected.
+
+\topic{Replay}
+For each nonzero closed subgroup use one formal variable per
+orbit after all available parent reductions. For example, one can
+enumerate an orbit by repeatedly inserting every image under every
+generator until its size stabilizes. At most $4^5=1024$ rows are
+available in any law. A concrete variable name can use the law letter
+and the lexicographically least sorted row list in the orbit. If there
+is a parent reduction, use the parent's name instead. For the tables
+here the possible parent names agree. The separate identification of
+two marginal entropies in the stationary calculation is described below.
+
+\newpage
+\section{The two auxiliary inequalities}
+
+\begin{lemma}\label{three}
+For letters $a,b,c$ each supported on a section, put $u=b-a$, $v=c-a$.
+Then
+\begin{equation}\label{triple}
+\begin{aligned}
+ \T(a,b,c)={}&30H(a)+18[H(b)+H(c)]-5[H(a,b)+H(a,c)]\\
+ &+6[H(u)+H(v)]-50H(a,b,c)\\
+ &+12H(b+c-a)+28H(u,v)\ \ge\ 0 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Order $b,c$ by a fair coin and condition all entropies on it.
+The expression is symmetric in $b,c$. Use the variables $a,b,c,d,e$
+in that order, starting at $B=(a,b,c)$ and extending by one at a time.
+\[
+\begin{array}{cccl}
+ \toprule
+ \text{Law}&\text{Parent}&\text{Shared}&\text{Second copy}\\
+ \midrule
+ L&B&b-a,c-a&(a+d,b+d,c+d)\\
+ M&L&b,c-a,a+d&(a+e,b,c+e,d-e)\\
+ \bottomrule
+\end{array}
+\]
+The recoverable forms are $a,b,c$ and all their images in the copies.
+Thus $L$ adds $a+d,b+d,c+d$ and $M$ adds $a+e,c+e,b+d-e$.
+Exchange the two draws in each new law. This substitutes the displayed
+second copy for the first and negates the last variable.
+The swap of $b,c$ also preserves the averaged entropies at $B,L$,
+since it permutes the first shared data. Applying Section~\ref{calc}
+to the 24 lines of the base certificate gives exactly \eqref{triple}.
+For example, the first line uses $222,311$ against $222,331$.
+These observe $2(a+b+c)$ together with $b+c-a$ and $c-a-b$
+respectively. Their joint observation recovers $2b$, hence $b$.
+\end{proof}
+
+\begin{lemma}\label{aux}
+Let $X,Y,Z,Q=X-Y$ each be supported on a section.
+The following expression satisfies $\mathcal A\ge275I_*(X,Y,Z)$:
+\begin{equation}\label{a}
+\begin{aligned}
+ \mathcal A={}&281[H(X)+H(Y)]+72H(Q)-38H(X,Y)\\
+ &+272H(Z)+92H(Q-Z)-73H(2Q+2Z)\\
+ &+67H(Q,Z)-67H(Q+Z)-275\Phi(X,Y,Z).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All terms except $\Phi$ are fixed across both feasible sets
+when grouped as displayed. Each section hypothesis persists, since
+the two fixed marginals control all four supports, and negation
+preserves sections. By Lemma~\ref{cross}, it suffices to prove
+$\mathcal A\ge0$ averaged over the two maximizers.
+
+Use $T,U,V$ in place of $B,L,M$ and $x,y,z$ in place of $a,b,c$
+in the table. Designate also $y-x$ in all three laws and $y-x-e$
+in $V$ by taking the second copy. We may exchange the two draws at
+$U$ and at $V$. Omit the $b,c$ symmetry. Instead $H(x)=H(y)$ at
+$T$ after averaging over orientations. In $U$ use the additional
+symmetry
+\[
+ (x,y,z,d)\mapsto(-y,-x,z+d,-d)
+\]
+from Lemma~\ref{cross}, since the shared data are the negatives of
+the key. In the stationary certificate the \texttt{T} line inserts
+$\T(x,z,y)$ from \eqref{triple}, valid in each orientation.
+The 43 lines sum by Section~\ref{calc} to \eqref{a}.
+\end{proof}
+
+\newpage
+\section{The rectangle of winning plays}
+
+Let $(a,b,-a-b)$ be exchangeable on one section. Write
+$h=H(a)$ and $j=H(a,b)$. Use the following copies, beginning
+with $E=(a,b)$ and ordered variables $a,b,c,d,e$. The final two
+rows give separate extensions of $G$.
+\[
+\begin{array}{cccl}
+\toprule
+\text{Law}&\text{Parent}&\text{Shared}&\text{Second copy}\\
+\midrule
+ S&E&a&(a,c)\\
+ G&S&b,c&(a+d,b,c)\\
+ P&G&b,a+c,a+d&(a+e,b,c-e,d-e)\\
+ R&G&a,d,b+c&(a,b+e,c-e,d)\\
+\bottomrule
+\end{array}
+\]
+The rectangle and its first resampling follow the Q8 construction of
+Tiruviluamala \cite{tir}. Such conditional copies also enter
+sum--difference bounds \cite{farnamfar}. Here the two rows $a,a+d$
+of $G$ meet the two columns $b,c$ in four pairs with law $E$.
+This supplies the extra section forms needed for Lemma~\ref{aux}.
+
+\topic{Forms and symmetries}
+Use $a,b,a+b$ at $E$ and all images in the successive copies.
+The extra forms at $S$ are $c,a+c$. At $G$ add $a+d,a+b+d,a+c+d$.
+At $P$ add $a+e,c-e,a+b+e,a+c+d-e$.
+At $R$ add $b+e,c-e$ and each of their four sums with a row.
+
+At $E$ permute the three roles. At $S$ exchange $b,c$ or send
+$b$ to $-a-b$ alone, since $b,c$ are independent given $a$.
+At $G$ swap the two rows or the two columns.
+At $P$ exchange the two draws. At $R$ use all four operations
+\[
+\begin{array}{rl}
+ (b,c,e)&\mapsto(b+e,c-e,-e),\\
+ (b,c,e)&\mapsto(c,b,-e),\\
+ (a,d)&\mapsto(a+d,-d),\\
+ e&\mapsto c-b-e .
+\end{array}
+\]
+The first exchanges draws. The next two apply the same column or
+row swap to both draws, with a common bijective change of shared data.
+The last exchanges columns in the second draw alone, fixing the
+shared data pointwise. Conditional independence justifies each use.
+
+\topic{The extra row}
+In $G$ take
+\[
+             (X,Y,Z)=(a+c,\ a,\ -a-b-d),\qquad Q=c .
+\]
+These are section letters. Thus the game certificate can insert
+$16\mathcal A$ at this triple, denoted by its \texttt{A} line.
+The sampling of Lemma~\ref{cross} takes place in this auxiliary
+problem. No crossing symmetry of the original rectangle is assumed.
+
+\newpage
+\section{Summation and the rate bound}
+
+Using the rules of Section~\ref{calc}, the 93 lines in the game
+certificate give the identity
+\begin{align*}
+ 2007148h-1103138j
+   &= \sum_i w_i s_i+16\mathcal A+559578Z_S\\
+   &\quad+279789Z_G+95356Z_P+29150Z_R ,
+\end{align*}
+where $w_i s_i$ are the ordinary rows including monotonicity.
+In particular the row \texttt{306218 S 01 001} contributes
+$306218 I(b;c)$, since the two spans have trivial intersection.
+Using Lemma~\ref{aux} and dividing by two gives
+\[
+ \boxed{551569 j+153109 I(b;c)+2200 I_*(a+c,a,-a-b-d)
+          \le 1003574h.}
+\]
+Both information terms must therefore be $o(h)$ along any sequence
+of such laws with $h>0$ and $j/h\to 1003574/551569$.
+
+\begin{proof}[Proof of Theorem~\ref{game}]
+Take $k$ independent uniformly chosen wins of a strategy with
+$W>0$ wins. Concatenate the $k$ letters of each player. Append
+respectively the two-coordinate tags $(1,0),(0,1),(3,3)$ in
+$\G^2$, then uniformly permute the three tagged letters.
+They sum to zero and form an exchangeable triple on one section,
+since the tags have distinct parities. A pair reveals the
+permutation and recovers the third letter. Thus
+\[
+       j=k\log W+\log 6,\qquad h\le kn+\log 3 .
+\]
+Discard the two nonnegative terms, divide by $k$ and let
+$k\to\infty$. We get $551569\log W\le1003574n$. Dividing the
+bound for $W_n$ by $4^n$ gives the asserted exponent.
+\end{proof}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bkm} M. Braverman, S. Khot and D. Minzer.
+\href{https://arxiv.org/abs/2211.13741}{Parallel repetition for the GHZ game: exponential decay}. 2022.
+\bibitem{chandler} J. Chandler.
+\href{https://doi.org/10.5281/zenodo.24700092}{A geometric lower bound for classical parallel repetition of the GHZ game}. 2026.
+\bibitem{farnamfar} A. Farnamfar.
+\href{https://arxiv.org/abs/2611.19594}{A new record for the Katz--Tao sum--difference exponent}.
+2026.
+\bibitem{grenfell} M. Grenfell.
+\href{https://hexagonmath.org/2612.10449v1}{The GHZ repetition rate and Shin's sum--difference conjecture: equivalent forms of two open problems}. Hexagon 2612.10449v1, 2026.
+\bibitem{tir} N. Tiruviluamala.
+\href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/2c23ad9e8aaf3cea253842fe8b0950d6d6e2f8d3/C_3b_ub_v4}{Q8 certificate for the sum--difference problem}. \texttt{C\_3b\_ub\_v4}, commit \texttt{2c23ad9e}, 2026.
+\bibitem{zong} Y. Zong.
+\href{https://arxiv.org/abs/2612.32114}{Sum--difference entropy and the classical value of repeated GHZ}. 2026.
+\end{thebibliography}
+\noindent{\footnotesize OpenAI Codex developed the mathematics and wrote this preprint under Mack Grenfell's direction. Two programs checked the certificates. Lean checked the linear implications with the entropy rows as hypotheses and selected coordinate identities. No human verification or peer review is claimed.}
+
+\newpage
+\appendix
+\section{Base and stationary certificates}
+
+Read the columns from top to bottom, left before right. The law
+letters on this page refer to Section~4, those on the next to Section~5.
+An observation is a list of words separated by commas.
+Trailing zero coefficients in a word have no effect.
+\par\bigskip
+\noindent
+\begin{minipage}[t]{.469\linewidth}
+{\small\bfseries Base\par}
+\fontsize{7.9}{11.4}\selectfont
+\begin{verbatim}
+12 B 222,311 222,331
+12 L 2022 2222
+12 L 222,2202 2202,1101
+4 L 2,02,0002 2,002,0002
+12 L 22,002,31 222,0202,131
+12 L 2,0202 02,2002
+4 M 2 30103
+26 M 2002 002
+6 M 0202 22002,31003
+6 M 22,31 10011
+2 M 2,0002 00202,2002
+2 M 2,0002 30103,1001
+4 M 00003,10001,00101 2,002,0002
+6 M 00003,1001,01013 22,202,2002
+2 M 00003,10001,1001,00101 00003,1001,01013,0011
+6 M 00003,10001,1001,00101 10001,01,0101,001
+4 M 1,00101 30101,01013
+6 M 10011,10001 10011,0101
+2 M 00003,1001,0011 1001,1,00101
+4 M 1,01013,00101 00003,1001,01013,0011
+6 M 10001,01,0101 10001,001,0011
+4 M 10001 001
+28 L copy
+12 M copy
+\end{verbatim}
+\medskip
+\small
+\textbf{Reading the first line.}
+Let $v=b+c-a$ and $w=c-a-b$.
+The two groups are cyclic of order
+four, generated by $v$ and $w$.
+Their intersection consists of zero
+and $2v=2w$. Together they give
+$v-w=2b$, which recovers $b$.
+Subtracting $b$ from $v$ recovers
+$c-a$. Thus this line contributes
+\[
+\begin{aligned}
+ &12\big[H(v)+H(w)\\
+ &\quad{}-H(2v)-H(b,c-a)\big].
+\end{aligned}
+\]
+Every entropy here is conditional
+on the ordering coin.
+\end{minipage}\hfill
+\begin{minipage}[t]{.469\linewidth}
+{\small\bfseries Stationary\par}
+\fontsize{7.9}{11.4}\selectfont
+\begin{verbatim}
+233 U copy
+80 V copy
+7 V 2 30103
+40 V 0202 22002,31003
+40 V 22,31 10011
+33 V 2,0002 00202,2002
+33 V 2,0002 30103,1001
+7 V 00003,10001,00101 2,002,0002
+40 V 00003,1001,01013 22,202,2002
+33 V 00003,10001,1001,00101 00003,1001,01013,0011
+40 V 00003,10001,1001,00101 10001,01,0101,001
+7 V 1,00101 30101,01013
+40 V 10011,10001 10011,0101
+33 V 00003,1001,0011 1001,1,00101
+7 V 1,01013,00101 00003,1001,01013,0011
+40 V 10001,01,0101 10001,001,0011
+7 V 10001 001
+1 U T 1,001,01 0
+7 U 31,101,0001 !31,101,0002
+167 T 01 001
+146 U 1 0101
+7 U 222 0011
+67 T 1 022
+73 U 2202 0011
+7 T 1,01 31,202
+67 T 31,001 1,031
+66 T 311 331
+14 U 311 222,0011
+6 U 1,001 301,1001
+67 T 1,022 031
+67 U 01,001 031,0101
+7 U 31,202 31,0002
+7 U 1,01,001 31,101,0002
+66 U 01,301 331,1101
+7 T 31,101 31,301
+7 U 31,301 31,202,0002
+66 U 1,0101 01,1001
+14 U 1,0101 001,3101
+66 U 001,2202 1101
+7 U 3101 1301
+66 U 1,01,0001 1,001,0001
+7 U 31,202,0002 31,0001
+7 U 31,301,0002 31,202,0001
+\end{verbatim}
+\end{minipage}
+
+\medskip\noindent
+An alternative check uses the common kernel in $\G^r$ of the
+observation rows. To recover a section row $v$, intersect the kernel
+with $\ker v$ whenever the kernel lies in $\ker(2v)$. In
+\eqref{submod} use the sum of the two kernels for the common
+observation and their intersection for the joint one.
+This works because two inputs are indistinguishable exactly when
+their difference belongs to the kernel in every coordinate.
+
+\newpage
+\section{Game certificate}
+
+The first four rows are copy equalities. The \texttt{A} line in
+the right column uses $X=a+c$, $Y=a$ and $Z=-a-b-d$.
+The sum of both columns is $2007148h-1103138j$.
+\par\bigskip
+\noindent
+\begin{minipage}[t]{.469\linewidth}
+{\small\bfseries Rows 1--47\par}
+\fontsize{7.9}{11.4}\selectfont
+\begin{verbatim}
+559578 S copy
+279789 G copy
+95356 P copy
+29150 R copy
+6600 R 01,101,0001,00001 !111,0201,02001
+6600 R 1,031,0001,02001 !031,2001,22001
+2200 R 1,01,001,0001,00001 !1,031,0001,02001
+6600 R 1,01,001,0001,00001 !311,0201,02001
+47678 P 11 10001
+47678 P 1011 00301
+41800 R 01 11001
+13200 R 11 11011
+14426 P 02002 11001
+47678 P 20022 30331
+6600 R 00022 11011
+47678 P 01,1001 1001,00002
+47678 P 01,1001,20001 222,1001,22001
+6600 R 02001 20201
+47678 P 001,1001,00001 01,1001,00001
+16626 P 0002 02002
+4400 R 031,1101,12001 1,031,02001
+8800 R 0202 22222
+16626 P 1,0001 2001,02002
+16626 P 1,0001 1001,02002
+6600 R 22011 20231
+6600 R 1,01,00001 01,1001,00001
+6600 R 1,01,00001 11,1011,00001
+3300 R 1,0101,01001 1,0101,00301
+16626 P 2001 0002,02002
+47678 P 11,001,1001,00001 01,101,1001,20001
+6600 R 1,02001 1001,02001
+47678 P 222,12031 1001,22001
+2200 R 1,01,001,00001 1,031,0001,02001
+2475 R 1,01,001,00001 01,001,1001,00001
+31052 P 1,01,0001 1,01,00001
+1650 R 01,101,00001 11,001,00001
+3300 R 01,101,00001 1,011,02001
+47678 P 12031 30231
+6600 R 01,0002,00001 0001,00001
+3300 R 01,0001,10001 01,0001,30301
+2475 R 01,001,0002 01,001,00001
+2200 R 031,12001 231,12001
+6600 R 11,0001,00001 001,0001,00001
+6600 R 11,0001,00001 222,2201,22001
+4400 R 2121,30201 2121,11101
+2475 R 1,01,001,0001 01,001,0001,00001
+2475 R 01,001,0001 01,001,0002,00001
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{.469\linewidth}
+{\small\bfseries Rows 48--93\par}
+\fontsize{7.9}{11.4}\selectfont
+\begin{verbatim}
+6600 R 111,0201,02001 311,0201,02001
+16626 P 1,0001,01001 11,1001,10001
+6600 R 1,022,0001,02001 031,2001,22001
+1650 R 111,00002 111,20002
+31052 P 1,01001 11,10001
+1650 R 111,02001 111,22001
+47678 P 001,30031 1011,00301
+47678 P 1,01,0001,00001 01,001,1001,00001
+47678 P 01,1001,00002 1001,21001
+6600 R 0002,00001 0002,02001
+47678 P 222,1001,00001 222,1001,33101
+31052 P 1001,02002 21001
+6600 R 1,01,0001,00001 01,101,0001,10001
+6600 R 1,01,0001,00001 1,01,0011,00301
+13200 R 00002 20002
+1650 R 1,011,00002 111,00001
+13200 R 1,00002 12001
+6600 R 01,00001 222,02001
+2200 R 01,10001 022,12001
+19800 R 01,10001 11,30001
+6600 R 11,00001 0002,22001
+6600 R 11,00011 0222,22011
+6600 R 11,00011 1101,11001
+8800 R 1011,20002 12001
+47678 P 111,1001,22001 331,1001,00001
+6600 R 1,0001,02001 022,2001,22001
+47678 P 222,1001,00002 1001,00001
+6600 R 0002,00002 02001
+6600 R 2001,22001 2201,22001
+16 G A 101,1,3303 0
+306218 S 01 001
+185212 G 1 1101
+58546 S 01 022
+1100 G 222 1101
+85456 G 0202 1011
+86378 G 01,101 131,1101
+58300 S 011 211
+178 G 111 222,1011
+29150 G 1,011 011,1001
+94256 G 1,0101 11,1001
+3300 G 01,0002 2101
+86378 G 101,0202 2101
+4578 G 2101 2121
+33252 G 1,01,0001 1,001,0001
+3300 G 01,0001 01,2001
+178 G 001,2101 101,0101
+\end{verbatim}
+\end{minipage}
+\end{document}
+
