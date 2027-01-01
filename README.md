@@ -22,7 +22,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean proves the crossing lemma for finite abelian groups, the orientation symmetry and the six copy identities. The two-loss inequality depends on witnesses for 41 stationary and 87 game inequalities. The final passage to the repetition rate remains on paper. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean proves the crossing lemma for finite abelian groups, the orientation symmetry and the six copy identities. This first supplement leaves 41 stationary and 87 game inequalities as hypotheses. The extension below proves them and completes the rate proof. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Lean proves Theorem 1 in full, from the classical game on bit strings to the finite win bound and the limiting rate below 0.882390702. The entry point is [`TaggedGame.repetition`](lean/extension/MainRate.lean). The extension also proves both losses in Proposition 5 and their normalized convergence to zero at the entropy bound. The game proof uses finite groups. The exact rate is open.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 

@@ -1,0 +1,91 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/GHZCrossing.lean
+'GHZCross.copies_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.best_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.unique_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.crossing_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.cmi_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.crossing_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.iStar_at_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.fair_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.fair_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.crossing_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.row_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.averaged_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.carry_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.aux_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.copy_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.encoded_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.entropy_recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.encoded_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.stationary_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.stationary_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.auxiliary_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.rectangle_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.extra_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.extra_row_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.rectangle_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.rectangle_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.rectangle_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.R_symmetries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.invariant_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.S_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.U_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.V_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.P_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.game_aux_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.game_linear_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.column_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.game_with_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.game_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.S_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.qz_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.outer_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.xy_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.maximizing_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.maxima_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.crossing_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.iStar_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/FiberEntropy.lean
+Checking extension/LinearForms.lean
+Checking extension/ObservationMaps.lean
+Checking extension/BaseRows.lean
+Checking extension/SampleModels.lean
+Checking extension/CopyMaps.lean
+Checking extension/EntropyLabels.lean
+Checking extension/ThreeLetter.lean
+'GHZCross.Cert.threeLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/StationaryRows.lean
+Checking extension/Stationary.lean
+'GHZCross.stationaryWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.auxiliaryLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GameMaps.lean
+Checking extension/GameRows.lean
+Checking extension/GameCompletion.lean
+'GHZCross.gameWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.twoLosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GHZCross.sectionEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/LossLimit.lean
+'GHZCross.vanishingLosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/TaggedGame.lean
+'TaggedGame.maximum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RepetitionRate.lean
+'TaggedGame.from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.limit_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Operational.lean
+'TaggedGame.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/MainRate.lean
+'TaggedGame.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.repetition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.success_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedGame.with_shared_randomness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting TaggedGame.repetition TaggedGame.success_bound TaggedGame.with_shared_randomness TaggedGame.optimum GHZCross.twoLosses GHZCross.Cert.threeLetter GHZCross.auxiliaryLoss GHZCross.vanishingLosses
+Lean default kernel accepts the solution
