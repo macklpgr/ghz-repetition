@@ -1,10 +1,14 @@
 # Crossing at maximum entropy in classical GHZ repetition
 
-Mack Grenfell · 31 December 2026 · Preprint
+Mack Grenfell · 1 January 2027 · Preprint
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Version 1.0.0](https://github.com/macklpgr/ghz-repetition/releases/tag/v1.0.0)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [v1.0.1](https://github.com/macklpgr/ghz-repetition/releases/tag/v1.0.1)
 
-In n parallel copies of the classical GHZ game, the probability of winning every round is at most $2^{-99564n/551569}$. The argument optimizes the entropy of a pair of samples that agree on two differences. Exchanging one component between the samples and reversing the other two components then gives an exact symmetry between two maximizing laws. This supplies an extra constraint in a finite certificate of Shannon inequalities. The proof also gives two information losses for exchangeable zero-sum triples.
+In $n$ parallel copies of the classical GHZ game, the probability of winning every round is at most $2^{-99564n/551569}$. The argument optimizes the entropy of a pair of samples that agree on two differences. Exchanging one component between the samples and reversing the other two components then gives an exact symmetry between two maximizing laws. This supplies an extra constraint in a finite certificate of Shannon inequalities. Proposition 5 retains two information losses for exchangeable zero-sum triples supported on a common section, where parity determines each letter.
+
+## Changes since [v1.0.0](https://github.com/macklpgr/ghz-repetition/releases/tag/v1.0.0)
+
+Specified the common-section hypothesis and clarified the entropy symmetry at the two maximizers. Stated the information-loss inequality separately and added certificate counts and references. The repetition bound is unchanged.
 
 ## Scope and verification
 

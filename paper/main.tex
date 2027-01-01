@@ -14,6 +14,7 @@
 \theoremstyle{article}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
 \newcommand{\G}{(\mathbb Z/4\mathbb Z)}
 \newcommand{\F}{\mathbb F_2}
@@ -29,7 +30,7 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{23}{27}\selectfont\bfseries Crossing at maximum entropy\\in classical GHZ repetition\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+{\color{slate}Mack Grenfell\hfill v1.0.1 \enspace 1 January 2027\par}
 \vspace{13pt}
 \small\textbf{Abstract.}
 In $n$ parallel copies of the classical GHZ game, the probability of
@@ -39,7 +40,7 @@ Exchanging one component between the samples and reversing the other
 two components then gives an exact symmetry between two maximizing
 laws. This supplies an extra constraint in a finite certificate of
 Shannon inequalities. The proof also gives two information losses for
-exchangeable zero-sum triples.\par
+exchangeable zero-sum triples supported on a common section.\par
 \endgroup
 
 \section{The rate}
@@ -61,12 +62,14 @@ For every $n\ge 1$,
 
 Concatenation gives $W_{m+n}\ge W_mW_n$, so the limit exists and
 equals the supremum. Braverman, Khot and Minzer \cite{bkm} proved
-$\rho<1$. The constructions of Chandler \cite{chandler} and
-Zong \cite{zong} give $\rho\ge\sqrt{3}/2=0.8660254\ldots$.
+$\rho<1$. The constructions of Chandler \cite{chandler}
+and Zong \cite{singletaps,zong} give
+$\rho\ge\sqrt{3}/2=0.8660254\ldots$.
 The gap remains open.
 
 Use binary representatives to lift a question $u$ and its answer
-$f(u)$ to $u+2f(u)\in\G^n$ as in \cite{bkm}. The three question
+$f(u)$ to $u+2f(u)\in\G^n$, the negative of the lift
+$2f(u)-u$ in \cite[\S2.3]{bkm}. The three question
 bits in any coordinate sum over the integers to twice the OR.
 Thus a win means that the three lifted letters sum to zero.
 Each player's letters form a \emph{section}, a set on which reduction
@@ -139,11 +142,22 @@ conditional mutual information must vanish.
 
 Write $I_*(T)$ for the conditional mutual information in this proof.
 For an arbitrary input $T$, its loss from the maximum of $\Phi$
-is at least $I_*(T)$. At the maxima we may choose a fair orientation
-and condition every entropy on that choice. Crossing reverses the
-orientation. Hence the two-sample entropies averaged over orientations
-are invariant under \eqref{involution}, even though crossing the
-original samples could have changed their law.
+is at least $I_*(T)$. Let a fair coin $J$ choose the orientation and
+let $U$ be the pair drawn at the corresponding maximizer. For the
+crossing $C$ in \eqref{involution}, $(CU,J)$ has the law of $(U,1-J)$.
+Thus for every observation $F$,
+\[
+                 H(F(CU)\mid J)=H(F(U)\mid J).
+\]
+Section recovery below takes place at fixed $J$. The union of two
+sections need not be a section, since $1$ and $-1$ have the same
+double modulo four.
+
+The original law need not give this symmetry. For a fair bit $B$
+in $\G$, take $X=Y=Z=B$. The key is constant. The crossed triples
+are $(-B,-B,B')$ and $(-B',-B',B)$ for an independent copy $B'$.
+Either determines the other, while the new key reveals only $B+B'$.
+Thus $I_*=H(B,B'\mid B+B')=1/2$.
 
 \newpage
 \section{Calculus for the certificates}\label{calc}
@@ -182,6 +196,7 @@ A \texttt{!} prefix on the second list instead requires $F\subseteq D$
 and uses $H(D)-H(F)\ge0$.
 
 \topic{Copy rows}
+Hold any ordering or orientation coin fixed throughout the construction.
 For each new law $L$ with parent $B$, sample the shared observations
 $C$ once, then take two independent copies of $B$ conditional on $C$.
 The tables below give the entire second copy. The first consists of
@@ -204,15 +219,20 @@ again. Repeat up the parent chain. These rules need only preserve
 entropy, even if other entropy identities remain undetected.
 
 \topic{Replay}
-For each nonzero closed subgroup use one formal variable per
-orbit after all available parent reductions. For example, one can
-enumerate an orbit by repeatedly inserting every image under every
-generator until its size stabilizes. At most $4^5=1024$ rows are
-available in any law. A concrete variable name can use the law letter
-and the lexicographically least sorted row list in the orbit. If there
-is a parent reduction, use the parent's name instead. For the tables
-here the possible parent names agree. The separate identification of
-two marginal entropies in the stationary calculation is described below.
+Enumerate each orbit by closing under the generators. There are at most
+$4^5=1024$ coefficient rows in any law. Name each nonzero subgroup by
+the law and the lexicographically least sorted row list in its orbit,
+using the parent's name whenever possible. Here all possible parent
+names agree. The stationary calculation also identifies two marginal
+entropies as explained below. The row counts are
+\[
+\begin{array}{lrrrrr}
+ &\text{Submodularity}&\text{Monotonicity}&\text{Copies}&\text{Imports}&\text{Total}\\
+ \text{Base}&22&0&2&0&24\\
+ \text{Stationary}&39&1&2&1&43\\
+ \text{Game}&84&4&4&1&93
+\end{array}
+\]
 
 \newpage
 \section{The two auxiliary inequalities}
@@ -271,15 +291,19 @@ The following expression satisfies $\mathcal A\ge275I_*(X,Y,Z)$:
 All terms except $\Phi$ are fixed across both feasible sets
 when grouped as displayed. Each section hypothesis persists, since
 the two fixed marginals control all four supports, and negation
-preserves sections. By Lemma~\ref{cross}, it suffices to prove
-$\mathcal A\ge0$ averaged over the two maximizers.
+preserves sections. If $\Phi_0$ is the common maximum and $\mathcal A_0$
+the value at either maximizer, then by Lemma~\ref{cross}
+\[
+ \mathcal A=\mathcal A_0+275(\Phi_0-\Phi)\ge\mathcal A_0+275I_*.
+\]
+It remains to show $\mathcal A_0\ge0$.
 
 Use $T,U,V$ in place of $B,L,M$ and $x,y,z$ in place of $a,b,c$
 in the table. Designate also $y-x$ in all three laws and $y-x-e$
 in $V$ by taking the second copy. We may exchange the two draws at
 $U$ and at $V$. Omit the $b,c$ symmetry. Instead $H(x)=H(y)$ at
-$T$ after averaging over orientations. In $U$ use the additional
-symmetry
+$T$ after averaging over orientations. At $U$ the entropies
+conditional on $J$ have the additional symmetry
 \[
  (x,y,z,d)\mapsto(-y,-x,z+d,-d)
 \]
@@ -308,9 +332,12 @@ rows give separate extensions of $G$.
 \bottomrule
 \end{array}
 \]
-The rectangle and its first resampling follow the Q8 construction of
-Tiruviluamala \cite{tir}. Such conditional copies also enter
-sum--difference bounds \cite{farnamfar}. Here the two rows $a,a+d$
+The construction through $P$ is Iqbal's seven-vertex coupling
+\cite{iqbal}. The variables $(a,b,c,d,t)$ in Eriksson's account
+\cite[\S3]{eriksson} correspond here to $(a,c,b,a+d,e)$.
+The rectangle and this resampling also occur in Tiruviluamala's Q8
+construction \cite{tir}. For the conditional-copy rule see
+\cite[Lemma 4]{farnamfar}. Here the two rows $a,a+d$
 of $G$ meet the two columns $b,c$ in four pairs with law $E$.
 This supplies the extra section forms needed for Lemma~\ref{aux}.
 
@@ -350,6 +377,16 @@ problem. No crossing symmetry of the original rectangle is assumed.
 \newpage
 \section{Summation and the rate bound}
 
+\begin{proposition}\label{losses}
+Let $(a,b,-a-b)$ be exchangeable with all three letters in a common
+section of $\G^m$. With $h=H(a)$, $j=H(a,b)$ and $c,d$ drawn as in
+Section~5,
+\[
+ \boxed{551569 j+153109 I(b;c)+2200 I_*(a+c,a,-a-b-d)
+          \le 1003574h.}
+\]
+\end{proposition}
+\begin{proof}
 Using the rules of Section~\ref{calc}, the 93 lines in the game
 certificate give the identity
 \begin{align*}
@@ -360,11 +397,8 @@ certificate give the identity
 where $w_i s_i$ are the ordinary rows including monotonicity.
 In particular the row \texttt{306218 S 01 001} contributes
 $306218 I(b;c)$, since the two spans have trivial intersection.
-Using Lemma~\ref{aux} and dividing by two gives
-\[
- \boxed{551569 j+153109 I(b;c)+2200 I_*(a+c,a,-a-b-d)
-          \le 1003574h.}
-\]
+Keep this row, apply Lemma~\ref{aux} and divide by two.
+\end{proof}
 Both information terms must therefore be $o(h)$ along any sequence
 of such laws with $h>0$ and $j/h\to 1003574/551569$.
 
@@ -379,7 +413,7 @@ permutation and recovers the third letter. Thus
 \[
        j=k\log W+\log 6,\qquad h\le kn+\log 3 .
 \]
-Discard the two nonnegative terms, divide by $k$ and let
+Drop both losses in Proposition~\ref{losses}, divide by $k$ and let
 $k\to\infty$. We get $551569\log W\le1003574n$. Dividing the
 bound for $W_n$ by $4^n$ gives the asserted exponent.
 \end{proof}
@@ -389,11 +423,17 @@ bound for $W_n$ by $4^n$ gives the asserted exponent.
 \href{https://arxiv.org/abs/2211.13741}{Parallel repetition for the GHZ game: exponential decay}. 2022.
 \bibitem{chandler} J. Chandler.
 \href{https://doi.org/10.5281/zenodo.24700092}{A geometric lower bound for classical parallel repetition of the GHZ game}. 2026.
+\bibitem{eriksson} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-475Q9MVKSK8HXS82/ARR-2026-475Q9MVKSK8HXS82-v2.pdf}{Breaking the pure-Shannon barrier for the Katz--Tao sum--difference exponent $C_{3b}$ via two Mat\'u\v{s} cuts on the seven-vertex coupling}. Version 2, 2026.
 \bibitem{farnamfar} A. Farnamfar.
 \href{https://arxiv.org/abs/2611.19594}{A new record for the Katz--Tao sum--difference exponent}.
 2026.
 \bibitem{grenfell} M. Grenfell.
 \href{https://hexagonmath.org/2612.10449v1}{The GHZ repetition rate and Shin's sum--difference conjecture: equivalent forms of two open problems}. Hexagon 2612.10449v1, 2026.
+\bibitem{iqbal} R. Iqbal.
+\href{https://github.com/teorth/optimizationproblems/pull/663}{Seven-vertex proof of the bound $C_{\rm all}\le122/67$}. Optimization Problems, contribution 663, 2026.
+\bibitem{singletaps} Y. Zong (singletaps).
+\href{https://github.com/singletaps/ghz-sum-difference}{A common construction for the Katz--Tao exponent and repeated GHZ}. Version 1.0.0, 2026.
 \bibitem{tir} N. Tiruviluamala.
 \href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/2c23ad9e8aaf3cea253842fe8b0950d6d6e2f8d3/C_3b_ub_v4}{Q8 certificate for the sum--difference problem}. \texttt{C\_3b\_ub\_v4}, commit \texttt{2c23ad9e}, 2026.
 \bibitem{zong} Y. Zong.
