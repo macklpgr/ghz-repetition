@@ -16,9 +16,13 @@ The sharp rate remains open. The upper bound on the success root is 0.882390702,
 
 The paper includes all 160 certificate rows. From the repository root, run `python3 -B check/text.py` to compare the printed rows, then `python3 -B check/check.py` and `python3 -B check/kernel.py`. The two verifiers use spans and kernels respectively and require only the Python standard library. Compare with [the replay output](check/output.txt).
 
-For the formal checks, run `cd lean`, then `lean Crossing.lean` and `lean Linear.lean` with Lean 4.37.1. The first file proves selected coordinate identities. The second proves the three linear implications from explicit entropy-row hypotheses. To regenerate the second file run `python3 -B generate.py` in that directory. The formalization assumes the row identifications and leaves the entropy and probability arguments to the paper.
+For the formal checks, run `cd lean`, then `lean Crossing.lean` and `lean Linear.lean` with Lean 4.37.1. The first file proves selected coordinate identities. The second proves the three linear implications from explicit entropy-row hypotheses. To regenerate the second file run `python3 -B generate.py` in that directory. These two files assume the row identifications.
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
+
+## Additional Lean checks
+
+Lean proves the crossing lemma for finite abelian groups, the orientation symmetry and the six copy identities. The two-loss inequality depends on witnesses for 41 stationary and 87 game inequalities. The final passage to the repetition rate remains on paper. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
 
 ## Provenance
 
